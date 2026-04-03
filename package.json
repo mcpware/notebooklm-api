@@ -1,6 +1,6 @@
 {
   "name": "@mcpware/notebooklm-api",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "NotebookLM-quality document Q&A with per-passage citations via official Gemini File Search API. Upload docs, ask questions, get zero-hallucination answers with structured citations.",
   "type": "module",
   "main": "dist/index.js",

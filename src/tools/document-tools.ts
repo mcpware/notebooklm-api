@@ -1,7 +1,22 @@
 import { existsSync } from "node:fs";
-import { basename } from "node:path";
+import { basename, extname } from "node:path";
 import { getClient } from "../client.js";
 import { pollOperation } from "../polling.js";
+
+const MIME_OVERRIDES: Record<string, string> = {
+  ".md": "text/markdown",
+  ".markdown": "text/markdown",
+  ".mdown": "text/markdown",
+  ".ts": "text/x-typescript",
+  ".tsx": "text/x-typescript",
+  ".jsx": "text/jsx",
+  ".yml": "text/yaml",
+  ".yaml": "text/yaml",
+  ".toml": "text/plain",
+  ".env": "text/plain",
+  ".sh": "application/x-sh",
+  ".zsh": "application/x-zsh",
+};
 
 export async function uploadDocument(
   storeName: string,
@@ -14,11 +29,16 @@ export async function uploadDocument(
 
   const ai = getClient();
   const name = displayName ?? basename(filePath);
+  const ext = extname(filePath).toLowerCase();
+  const mimeType = MIME_OVERRIDES[ext];
+
+  const config: Record<string, any> = { displayName: name };
+  if (mimeType) config.mimeType = mimeType;
 
   let operation = await ai.fileSearchStores.uploadToFileSearchStore({
     file: filePath,
     fileSearchStoreName: storeName,
-    config: { displayName: name },
+    config,
   });
 
   operation = await pollOperation(ai, operation);
