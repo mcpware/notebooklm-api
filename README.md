@@ -51,11 +51,20 @@ claude mcp add notebooklm-api npx @mcpware/notebooklm-api
 }
 ```
 
-Then in Claude:
+Then just talk to Claude naturally. The three-step workflow:
 
-> "Create a store called 'Legal Docs', upload all PDFs from ~/contracts/, then tell me what the liability clauses say across all contracts."
+**Step 1: Create a store** (one time per topic)
+> "Create a store called 'Legal Docs'"
 
-Claude will use `create_store`, `upload_document`, and `ask` tools automatically.
+**Step 2: Upload your files** (one time per topic)
+> "Upload all PDFs from ~/contracts/ to the Legal Docs store"
+
+**Step 3: Ask questions** (as many as you want)
+> "What are the liability clauses across all contracts?"
+> "Which contract has the shortest termination notice period?"
+> "Does any contract mention non-compete?"
+
+Claude calls `create_store`, `upload_document`, and `ask` automatically. You don't need to know store names or API details. Each store is independent, so you can have separate stores for different topics (legal docs, tax records, research papers, etc.) and query them individually or together.
 
 ## Tools
 
