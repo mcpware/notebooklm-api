@@ -1,0 +1,49 @@
+{
+  "name": "@mcpware/notebooklm-api",
+  "version": "0.1.0",
+  "description": "NotebookLM-quality document Q&A with per-passage citations via official Gemini File Search API. Upload docs, ask questions, get zero-hallucination answers with structured citations.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "notebooklm-api": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "test": "node --test tests/"
+  },
+  "keywords": [
+    "mcp",
+    "notebooklm",
+    "gemini",
+    "rag",
+    "citations",
+    "document-qa",
+    "file-search",
+    "grounding",
+    "model-context-protocol",
+    "ai-agent",
+    "claude",
+    "legal",
+    "research"
+  ],
+  "mcpName": "io.github.mcpware/notebooklm-api",
+  "author": "mcpware",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mcpware/notebooklm-api"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@google/genai": "^1.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "@types/node": "^22.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
